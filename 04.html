@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resize Text</title>
+    
+</head>
+
+<body>
+
+    <div class="box">
+        <button id="minus">-</button>
+        <button id="plus">+</button>
+
+        <p id="text">This is a sample text</p>
+    </div>
+
+    <script>
+      
+        let size = parseInt(localStorage.getItem("textSize")) || 20;
+
+        const text = document.getElementById("text");
+        text.style.fontSize = size + "px";
+
+        document.getElementById("plus").onclick = () => {
+            size++;
+            text.style.fontSize = size + "px";
+            localStorage.setItem("textSize", size);
+        };
+
+       
+        document.getElementById("minus").onclick = () => {
+            size--;
+            text.style.fontSize = size + "px";
+            localStorage.setItem("textSize", size);
+        };
+    </script>
+
+</body>
+</html>
